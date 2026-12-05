@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f4c5c">
+  <meta name="description" content="Aplicación web progresiva para gestionar tu lista de la compra.">
+  <title>Lista de la compra</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lista de la compra">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAJwUlEQVR42u2d/VNU1R/H+w+a6WsP1tg0Nl97mCl7Mpvmq9/pYSpnTI00C01EkCcFBIVVdzEVENFwCUlYDAwhyIBMRBAREUoI5EliUUTkUTRQ8QEFRKVjzGS7cc+eZXdv957z/szr1z1z9n5e99xz7r2fcx94cOZCAEblARwCADkA5ACQA0AOADkA5ACQA0AOADkA5AAAcgDIASAHgBwAcgDIASAHgBwAcgDIAQDkAJADQA4AOQDkAJADQA4AOQDkAJADAMgBIAeAHAByAMgBIAeAHAByAMgBIAeAHABADqAgOcbPdXvFY9VUH82Yec0r6KnPPJEqruSY7q8LTck48GvViebWk22dY6a+pf1wVZ0+Y/8s7SYkjAc5vPWGXxsah+0ajR3nQpLSx812QdpULAcxo/VC97AD4ubA4IbkH5A2tcpBriZ2HzP+Hu3dF53D9MicKuUg84xhB0dyfhEypz45yNqEzEAdLQeZor65fA2SpzI5yKqVrE2GHR9Lo+KQPJXJ8bq3pqG1QwY5vsrKQfJUJsekz5f9XNcggxyHq+omOnsjfyqbkCbsPySDHOcv9X6Ie2Kqk2NhePTvvVdk8GPNzlTkT303wciEQAY5UguKkT/1yfH8Yj9ycblz565D5ahpapniHYwUqu/ZyoT5HsGG3Udqfrt+s99Bcgzdvu0auR0pVOsjezKEfLoxKnDHLk1CCiO6xDR2P77csw8pFOhlnzkhm7uvXGWUI6+imgxRjzq5isAjH7mKLsd/Fy4rqqlnlKOj+2JeebUg5JZXkTm4NjHt/ytCxH1NMHZv7jBCOqpON2sMKQ/NWiSiHF56AwygR19/f1hKpohyTPPTnmzrhAH06O696uinj0qUgwyYmcWlSL/F2Hes4sn5HsKVJqxP3oPcswweZHEnnBzbMrKRe5bw254onBxx+w4i8SxBli3CyRGZvheJZwmf6ATh5PCIikPiLUbb7z0fBG8UTo7J7oFHa+uRfnpklx4fP9dNxEJq/9jEK303YAAlwlIyxK2yD0/NhAFScfla37z1X4orh3OYvq9/AB6MGuSyO2nRcnHlmOweUN5wmvFgNXacIwtgRpq7LlCe9LK3Q4jPzqf0yqqmrFrAy1CcofTNWxJzC+2+rntpaWDNmRapRq723fgoJJK9h1klZZQuaRPTGNt5Yp57Tlkl81twd5Zs+Vp0OQJ37GKXY8dPeSxtTnT2LjlhpLTjsjmGsXtPL/ChN+XJ/Gxshia0vbuH/an9a55BosvxfvDGNubdHIpPGJ9huAyPm7OYfo76xnzD2L03fFY3tHVQBiGndayD0OqEFPbTICmvUNCXfcwGW/bK7ItXrzmt28LSbFphCe1a8M13jN2buXZTj/RLjWfOnZ/mp2VsKq3wZ3Y5VsQmQY57bPn+J/ajti4pnaVN+iwyMn0vY99cI2Mp7ZQZG59z8WVp53++a42t7Yz/8XRn11sB6yDHPVwiYgZvDTEeuD1Fx2wXjqwaGPsWbNhNv4M5bg7TJlVkKs1+AmQWl/5n9iLIcY9XPYPI/IvxwDFu3aFLohVAfHe4xC6jWlIu68zAYE2BcQjb6CiEHITdh46yH7ulUXEvuAXQ8dueSD/jLbYwwq6DR+iXJ5ZGXnQLYN8o6/yl3lnaCMhxH43Bipk8GWZYsL0FO7Zzc2CQ8d/lH6+RbVdWdcgxc01418XLuGVOglzIxC1qGpWnPvM6VFkLM270DywMj4Yc5ugz9kOOUuOpF5asgBzmuG/9+u7du4LLEZ+dL3StrOSN6mWr6862CS6Ht94AOUYn3ZobzPxFfUvbm8vXQg6JO1fWbN3BX7DfmhNRDqu27uAvgg27IYd9tu64dO26RWz8OaWF/sFbNrZgFn9WIYRCDrtt3bEqLvlD7SYpguJpz8wyikspvx2hs+cS5V1Diz9337qDfU89R1ch8CCHVVt37Dp4hNbUtnjqXerax6nJcA7TU54VVzedneweSP8vMT8eYP8vjq5C4EEOq7buOH6q6eWlK2nZHRqivIrx7CJfelkN3a0n5rlTfv6si28x9f1CmasQeJDDqq07bg4MUm42z1wT3nPlmtRvja3tr1M3OQ2jflbG4srikw1Rvdf7lFOFwIMc1m7dEZH2o1Q70/119AKFd1auH/O7ZNGZOXas1/q3PhGhPjnIAMt+zu0vPf7Yx0scUaBgS0WCAqsQOJHj+cV+v/x2kvHInu268K7EAGBLgYKNFQkKrELgRI4/X6rLZx+TyczR7gUKNlYkKLAKgR85SNrYD25CToHUVtoWCxQo23DTKxLoW3grsAqBHzneDvyCJECEW+ayVSHwI8ejTq77jlWIIIdsVQj8yCHO1h2yVSFwJYcIW3fIWYXAlRxWbd2h0pCzCoErOazdukONIWcVAm9yWLV1h+pC5ioE3uSwausO1YXMVQi8yWHV1h2qC5mrEHiTgxBKfW6u3hi8NeTob6nwL8d0fx17fbqKIqukbKKzN+SwFW+9oZWvmQdZojv0KyoCyTHiBzfjR2551dz1WxVyYHmQY+T6QuYfZH56orn1ZFun6qg63UwuJRpDymT3AOUcVU7kGGH8XLdXPFZN9dGoDuKEDJ8CFVoOADkA5LATTy/wIeP2NH/tFK+gCY780KYqugE57jHp8+We2+J35hQcrTWSGV9z14X6lvZDlbUxWQcWhEc/5rREqG5Ajvu4RsbmlFUO3b4tUUB2PbWgeLYuQpBuQI77JXFffPs9pcT5r6g90+K4TysqpBuQwwSSEvY3xMggT8Z8jrsBOUyGcZaT9e9RcarpvaANXHYDcphM/dhrDB33cFwh3YAcJpCRWWrqZ3FUn6EJ5awbkMMEslwc8+MuHfOX2NTSDchhcovpaK1xzFlJzi/iqRuQw4SpPhr2HX/+GXnl1Xa5H6WQbkAOE6b5ayk7sViMwuo6u9zSVkg3IIcJU7yC6lvax5wVsr54eM5ibroBOUwgJ5wt39wgs0ieugE5zInJOjDmrKyM+5azbkAOExaER19m3hDY7OkGmStw1g3IYQKZ56cWFI8hK5uldxxUbzcghzmzdRG10hsESq0eySySy25ADnN8ohPYF5NlxkbGz5urtBuQY5SnGxWnmlhOVoemRCHdgBzmvBe0IT47X+rcJWM+ucDLMIwrpBuQYxRmaEJ1iWnJ+UXk7Cysrsspq9yZU0CWizIvChTSDcghuYKYMN/jX7/5qJBuQA4AOQDkAJADQA4AOQDkAJADQA4AIAeAHAByAMgBIAeAHAByAMgBIAeAHABADgA5AOQAkANADgA5AOQAkANADgA5AOQAAHIAyAEgB4AcAHIAyAEgB1A9fwDgSxXKpUM/7gAAAABJRU5ErkJggg==">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="app-header__inner">
+        <h1 class="app-title">Lista de la compra</h1>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="add-card" class="add-card" aria-labelledby="add-section-title" hidden>
+        <h2 id="add-section-title" class="section-heading">Nuevo producto</h2>
+
+        <form id="item-form" class="item-form" autocomplete="off">
+          <div id="item-form-row" class="item-form__row">
+            <div id="autocomplete-wrapper" class="autocomplete">
+              <label for="item-input" class="sr-only">Nuevo producto</label>
+              <input
+                id="item-input"
+                class="item-form__input"
+                type="text"
+                name="item"
+                placeholder="Ej. Leche, manzanas..."
+                maxlength="120"
+                autocomplete="off"
+                autocorrect="off"
+                spellcheck="false"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-controls="autocomplete-list"
+                aria-expanded="false"
+                required
+              >
+              <ul
+                id="autocomplete-list"
+                class="autocomplete-list"
+                role="listbox"
+                aria-label="Sugerencias del historial"
+                hidden
+              ></ul>
+            </div>
+            <button type="submit" class="item-form__button">Añadir</button>
+          </div>
+
+          <div id="form-store-selector" class="store-selector">
+            <span class="store-selector__label">Tiendas:</span>
+            <div
+              id="form-store-chips"
+              class="chip-group"
+              role="group"
+              aria-label="Seleccionar tiendas para el producto"
+            ></div>
+          </div>
+        </form>
+      </section>
+
+      <div id="add-divider" class="section-divider" aria-hidden="true" hidden></div>
+
+      <section id="list-section" class="list-section" aria-label="Productos de la lista">
+        <div class="list-section__header">
+          <span id="list-count" class="list-section__count" aria-live="polite"></span>
+          <button
+            id="clear-checked-btn"
+            type="button"
+            class="clear-checked-btn"
+            hidden
+          >
+            Limpiar tachados
+          </button>
+        </div>
+
+        <nav class="filter-bar" aria-label="Filtrar lista por tienda">
+          <div id="store-filter-chips" class="filter-bar__chips" role="group" aria-label="Tiendas para filtrar"></div>
+        </nav>
+
+        <ul id="shopping-list" class="shopping-list"></ul>
+        <p id="empty-state" class="empty-state">
+          Tu lista está vacía. Añade tu primer producto.
+        </p>
+      </section>
+      <section id="history-view" class="tab-view" aria-labelledby="history-view-title" hidden>
+        <div class="tab-view__header">
+          <h2 id="history-view-title" class="section-heading">Historial de productos</h2>
+        </div>
+
+        <div class="history-search">
+          <label for="history-search-input" class="sr-only">Buscar en el historial</label>
+          <input
+            id="history-search-input"
+            class="view-search__input"
+            type="search"
+            placeholder="Buscar producto en el historial..."
+            autocomplete="off"
+          >
+        </div>
+
+        <ul id="history-list" class="history-list"></ul>
+        <p id="history-empty-state" class="empty-state empty-state--compact" hidden>
+          Todavía no hay productos en el historial.
+        </p>
+      </section>
+
+      <section id="stores-view" class="tab-view" aria-labelledby="stores-view-title" hidden>
+        <div class="add-card">
+          <h2 id="stores-view-title" class="section-heading">Nueva tienda</h2>
+          <form id="store-form" class="store-form" autocomplete="off">
+            <div class="store-form__row">
+              <label for="store-input" class="sr-only">Nombre de la tienda</label>
+              <input
+                id="store-input"
+                class="item-form__input"
+                type="text"
+                name="store"
+                placeholder="Ej. Panadería, Carnicería..."
+                maxlength="40"
+                required
+              >
+              <button type="submit" class="item-form__button">Añadir</button>
+            </div>
+            <p id="store-form-error" class="form-error" role="alert" hidden></p>
+          </form>
+        </div>
+
+        <div class="section-divider" aria-hidden="true"></div>
+
+        <div class="tab-view__section">
+          <h3 class="section-heading">Tiendas guardadas</h3>
+          <ul id="stores-list" class="stores-list"></ul>
+          <p id="stores-empty-state" class="empty-state empty-state--compact" hidden>
+            No tienes tiendas guardadas. Añade una arriba.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <div class="bottom-nav__inner">
+        <button
+          type="button"
+          class="bottom-nav__item bottom-nav__item--active"
+          data-tab="list"
+          aria-current="page"
+        >
+          <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="9" y1="6" x2="20" y2="6"></line>
+            <line x1="9" y1="12" x2="20" y2="12"></line>
+            <line x1="9" y1="18" x2="20" y2="18"></line>
+            <circle cx="4" cy="6" r="1"></circle>
+            <circle cx="4" cy="12" r="1"></circle>
+            <circle cx="4" cy="18" r="1"></circle>
+          </svg>
+          <span class="bottom-nav__label">Lista</span>
+        </button>
+
+        <button type="button" class="bottom-nav__item" data-tab="add">
+          <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <span class="bottom-nav__label">Añadir</span>
+        </button>
+
+        <button type="button" class="bottom-nav__item" data-tab="history">
+          <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M12 7v5l3 2"></path>
+          </svg>
+          <span class="bottom-nav__label">Historial</span>
+        </button>
+
+        <button type="button" class="bottom-nav__item" data-tab="stores">
+          <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l1.5-5h15L21 9"></path>
+            <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path>
+            <path d="M5 12v8h14v-8"></path>
+          </svg>
+          <span class="bottom-nav__label">Tiendas</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <dialog id="edit-item-dialog" class="modal" aria-labelledby="edit-dialog-title">
+    <div class="modal__content">
+      <header class="modal__header">
+        <h2 id="edit-dialog-title" class="modal__title">Editar producto</h2>
+        <button
+          id="close-edit-btn"
+          type="button"
+          class="modal__close"
+          aria-label="Cerrar edición de producto"
+        >
+          &times;
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <form id="edit-item-form" class="edit-form" autocomplete="off">
+          <div class="edit-form__field">
+            <label for="edit-item-input" class="edit-form__label">Producto</label>
+            <input
+              id="edit-item-input"
+              class="store-form__input"
+              type="text"
+              name="editItem"
+              maxlength="120"
+              required
+            >
+            <p id="edit-item-error" class="form-error" role="alert" hidden></p>
+          </div>
+
+          <div id="edit-store-selector" class="store-selector">
+            <span class="store-selector__label">Tiendas:</span>
+            <div
+              id="edit-store-chips"
+              class="chip-group"
+              role="group"
+              aria-label="Seleccionar tiendas del producto"
+            ></div>
+          </div>
+
+          <div class="modal__actions">
+            <button id="cancel-edit-btn" type="button" class="btn-secondary">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
