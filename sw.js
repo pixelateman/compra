@@ -1,4 +1,4 @@
-const CACHE_NAME = 'compra-ios-v13';
+const CACHE_NAME = 'compra-ios-v14';
 const ARCHIVOS = ['./', './index.html', './styles.css', './app.js', './manifest.json', './icono.png'];
 
 self.addEventListener('install', (e) => {

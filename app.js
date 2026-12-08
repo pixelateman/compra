@@ -177,7 +177,7 @@ let stores = [];
 let items = [];
 let history = [];
 let activeTab = 'list';
-let selectedFilterStoreIds = new Set();
+let selectedFilterStoreId = FILTER_ALL;
 let selectedFormStoreIds = new Set();
 let editingTarget = null;
 let selectedEditStoreIds = new Set();
@@ -364,7 +364,9 @@ function deleteStore(storeId) {
 
   selectedFormStoreIds.delete(storeId);
   selectedEditStoreIds.delete(storeId);
-  selectedFilterStoreIds.delete(storeId);
+  if (selectedFilterStoreId === storeId) {
+    selectedFilterStoreId = FILTER_ALL;
+  }
 
   storage.saveStores(stores);
   if (itemsUpdated) {
@@ -378,14 +380,14 @@ function deleteStore(storeId) {
 }
 
 function toggleFilterStore(filterId) {
-  if (filterId === FILTER_ALL) {
-    selectedFilterStoreIds.clear();
-  } else if (getStoreById(filterId)) {
-    if (selectedFilterStoreIds.has(filterId)) {
-      selectedFilterStoreIds.delete(filterId);
-    } else {
-      selectedFilterStoreIds.add(filterId);
-    }
+  if (
+    filterId === FILTER_ALL ||
+    selectedFilterStoreId === filterId ||
+    !getStoreById(filterId)
+  ) {
+    selectedFilterStoreId = FILTER_ALL;
+  } else {
+    selectedFilterStoreId = filterId;
   }
   renderFilterBar();
   renderList();
@@ -486,10 +488,7 @@ function renderFilterBar() {
   const options = [{ id: FILTER_ALL, name: 'Todas' }, ...stores];
 
   for (const option of options) {
-    const isActive =
-      option.id === FILTER_ALL
-        ? selectedFilterStoreIds.size === 0
-        : selectedFilterStoreIds.has(option.id);
+    const isActive = selectedFilterStoreId === option.id;
 
     const button = document.createElement('button');
     button.type = 'button';
@@ -629,13 +628,16 @@ function createItemElement(item) {
 
 function getVisibleItems() {
   const filtered =
-    selectedFilterStoreIds.size === 0
+    selectedFilterStoreId === FILTER_ALL
       ? [...items]
-      : items.filter((item) =>
-          item.storeIds.some((storeId) => selectedFilterStoreIds.has(storeId))
-        );
+      : items.filter((item) => item.storeIds.includes(selectedFilterStoreId));
 
-  return filtered.sort(compareBySpanishText);
+  return filtered.sort((a, b) => {
+    if (a.checked !== b.checked) {
+      return Number(a.checked) - Number(b.checked);
+    }
+    return compareBySpanishText(a, b);
+  });
 }
 
 function renderList() {
@@ -663,17 +665,13 @@ function renderList() {
   }
 
   emptyStateEl.hidden = false;
-  if (selectedFilterStoreIds.size === 0 || items.length === 0) {
+  if (selectedFilterStoreId === FILTER_ALL || items.length === 0) {
     emptyStateEl.textContent = 'Tu lista está vacía. Añade tu primer producto.';
-  } else if (selectedFilterStoreIds.size === 1) {
-    const [onlyStoreId] = selectedFilterStoreIds;
-    const store = getStoreById(onlyStoreId);
+  } else {
+    const store = getStoreById(selectedFilterStoreId);
     emptyStateEl.textContent = store
       ? `No hay productos asignados a «${store.name}».`
       : 'No hay productos en esta vista.';
-  } else {
-    emptyStateEl.textContent =
-      'No hay productos asignados a las tiendas seleccionadas.';
   }
 }
 
